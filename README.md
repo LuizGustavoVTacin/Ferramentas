@@ -77,3 +77,7 @@ script de novo.
 - O FFmpeg vem embutido pelo pacote `imageio-ffmpeg`; não é preciso instalar nada à parte.
 - Sites de vídeo mudam com frequência. Se o download parar de funcionar, atualize o yt-dlp:
   `.\.venv\Scripts\python.exe -m pip install -U yt-dlp` (e gere o executável de novo).
+
+## Licença
+
+Distribuído sob a licença MIT. Veja o arquivo [LICENSE](LICENSE).
