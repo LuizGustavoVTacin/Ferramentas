@@ -30,6 +30,8 @@ apenas bibliotecas gratuitas e open source.
 
 ## Rodar
 
+Requer Windows e Python 3 instalado.
+
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
@@ -45,12 +47,30 @@ python -m venv .venv
 
 O resultado fica em `dist\Ferramentas\`. A pasta inteira é necessária, não só o `.exe`.
 
+## Criar o atalho na área de trabalho
+
+Depois de gerar o executável:
+
+```powershell
+.\criar_atalho.ps1
+```
+
+O script cria (ou atualiza) o atalho `Ferramentas` na área de trabalho apontando para
+`dist\Ferramentas\Ferramentas.exe`. Para o ícone, ele usa `assets\icone.png` ou, se esse
+arquivo não existir, o PNG mais recente da pasta `assets`, e o converte para
+`assets\icone.ico`. Para trocar o ícone, coloque outro PNG em `assets\icone.png` e rode o
+script de novo.
+
 ## Estrutura
 
 - `ferramentas/core/`: a lógica de cada ferramenta, sem interface (dá para testar isoladamente).
 - `ferramentas/paginas/`: uma tela por ferramenta. Para criar outra, herde de `PaginaBase`
   e inclua a classe em `PAGINAS` (`paginas/__init__.py`).
 - `ferramentas/widgets.py`: lista de arquivos, seletor de pasta e execução em segundo plano.
+- `main.py`: ponto de entrada do app.
+- `build.ps1`: gera o executável com o PyInstaller.
+- `criar_atalho.ps1`: cria o atalho na área de trabalho com o ícone de `assets/`.
+- `docs/imagens/`: capturas de tela usadas neste README.
 
 ## Observações
 
